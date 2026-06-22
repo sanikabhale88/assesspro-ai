@@ -1,8 +1,29 @@
-# React + Vite
+# AssessPro AI
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+An AI-powered online assessment platform built with React.
 
-Currently, two official plugins are available:
+## Features
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+* User Authentication (Signup/Login)
+* Protected Routes
+* Online Examination System
+* Timer-based Assessments
+* Automatic Result Generation
+* Camera Verification
+* AI Proctoring using MediaPipe Face Landmarker
+
+## Tech Stack
+
+* React.js
+* React Router
+* JavaScript
+* MediaPipe Tasks Vision
+* Local Storage
+
+## Upcoming Features
+
+* Face Verification before Exam
+* Multiple Face Detection
+* Head Pose Tracking
+* Hand Detection
+* AI Proctoring Reports
