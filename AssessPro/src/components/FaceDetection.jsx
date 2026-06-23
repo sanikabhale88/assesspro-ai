@@ -2,9 +2,7 @@ import { FaceLandmarker, FilesetResolver } from "@mediapipe/tasks-vision";
 import { useEffect, useRef } from "react";
 
 
-function FaceDetection({videoRef,
-    setFaceDetected,
-    setFaceMessage}) {
+function FaceDetection({videoRef,onFaceStatusChange}) {
 
     const detectorRef =  useRef(null)
 
@@ -55,19 +53,9 @@ function detectFace() {
         performance.now()
     );
     const faceCount = results.faceLandmarks.length;
+    onFaceStatusChange(faceCount)
 
-   if(faceCount === 0){
-    setFaceDetected(false);
-    setFaceMessage("No Face Detected");
-}
-else if(faceCount === 1){
-    setFaceDetected(true);
-    setFaceMessage("Face Verified");
-}
-else{
-    setFaceDetected(false);
-    setFaceMessage("Multiple Faces Detected");
-}
+   
 
     requestAnimationFrame(detectFace);
 }

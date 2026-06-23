@@ -37,6 +37,19 @@ function CameraSetup(){
         }
     }
 
+    function handleFaceStatus(faceCount){
+        if (faceCount === 0){
+            setFaceDetected(false);
+            setFaceMessage("No face Detected")
+        }else if(faceCount === 1){
+            setFaceDetected(true);
+            setFaceMessage("Face Verified")
+        }else{
+            setFaceDetected(false)
+            setFaceMessage("Multiple Face Detected")
+        }
+    }
+
 
     return(
         <div>
@@ -52,8 +65,7 @@ function CameraSetup(){
             <h3>Camera status :{cameraEnabled ? "Enabled" : "Disabled"}</h3>
 
             <FaceDetection videoRef = {videoRef}
-            setFaceDetected={setFaceDetected}
-            setFaceMessage={setFaceMessage}/>
+            onFaceStatusChange={handleFaceStatus}/>
             <h3>{faceMessage}</h3>
         </div>
     )

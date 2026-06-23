@@ -5,7 +5,7 @@ function Instructions(){
     const navigate = useNavigate()
 
     function startExamBtn(){
-        navigate('/exam')
+        navigate('/cameraSetup')
     }
 
     return (
