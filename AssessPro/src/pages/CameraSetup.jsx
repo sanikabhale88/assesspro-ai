@@ -13,6 +13,8 @@ function CameraSetup(){
 
     const[cameraEnabled , setCameraEnabled] = useState(false)
     const[cameraError, setCameraError] = useState("")
+    const [faceDetected, setFaceDetected] = useState(false)
+    const [faceMessage, setFaceMessage] = useState("")
     
 
     const videoRef = useRef(null)
@@ -46,11 +48,13 @@ function CameraSetup(){
             <video ref={videoRef}
             autoPlay
             ></video>
-            {cameraEnabled && <button onClick={startExam}>Start Exam</button>}
+            {cameraEnabled &&  faceDetected &&<button onClick={startExam}>Start Exam</button>}
             <h3>Camera status :{cameraEnabled ? "Enabled" : "Disabled"}</h3>
 
-            <FaceDetection videoRef = {videoRef}/>
-            
+            <FaceDetection videoRef = {videoRef}
+            setFaceDetected={setFaceDetected}
+            setFaceMessage={setFaceMessage}/>
+            <h3>{faceMessage}</h3>
         </div>
     )
 }
