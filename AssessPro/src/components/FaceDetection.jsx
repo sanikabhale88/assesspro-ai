@@ -64,7 +64,7 @@ function detectFace() {
 
     return (
         <div>
-            <h1>Face detection Component v2</h1>
+            
         </div>
     )
 }

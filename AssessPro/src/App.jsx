@@ -13,6 +13,7 @@ import CameraSetup from "./pages/CameraSetup";
 function App(){
   return(
     <div>
+      {/* <h1 className="text-4xl font bold text-blue-600">Talwind Working</h1> */}
       <Routes>
         <Route path="/" element={<LandingPage/>}/>
         <Route path='login' element={<Login/>}/>
@@ -24,7 +25,7 @@ function App(){
         }/>
         <Route path="dashboard" element={
           <ProtectedRoute><Dashboard/></ProtectedRoute> }/>
-        <Route path="instructions" element={
+        <Route path="instructions" element={  
           <ProtectedRoute><Instructions/></ProtectedRoute>
         }/>
         <Route path="cameraSetup" element={

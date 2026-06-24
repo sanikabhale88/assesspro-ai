@@ -142,45 +142,205 @@ function Exam(){
 
   }
 
-  return(
-    <div>
-      <h1>Exam</h1>
-      <div>
-        
-        <h2>Time Left :{minutes}:{seconds}</h2>
-        <h3>Question {currentQuestion+1} of {questions.length}</h3>
-        <h1>{questions[currentQuestion].question}</h1>
-        {questions[currentQuestion].options.map((option,index)=>(
-          <div key={index}>
-            <input 
-            type="radio"
-            name="answer"
-            checked={
-            answers[questions[currentQuestion].id] === option
-            }
-            onChange={()=>{
-              
-              handleAnswerSelect(option)
-            }}/>
-            <label>{option}</label>
+ return (
+  <div className="min-h-screen bg-gray-950 text-white p-6">
 
+    <div className="max-w-7xl mx-auto">
+
+      {/* Header */}
+
+      <div className="flex justify-between items-center mb-6">
+
+        <h1 className="text-3xl font-bold">
+          AssessPro AI Exam
+        </h1>
+
+        <div className="flex gap-4">
+
+          <div className="bg-gray-800 px-4 py-2 rounded-xl">
+            ⏱ {minutes}:{seconds.toString().padStart(2, "0")}
           </div>
-        ))
-        }
-        <button onClick={PreviousQue}
-        disabled={currentQuestion === 0}>Previous</button>
 
-        <button onClick={NextQue}
-        disabled={currentQuestion === questions.length-1}>Next</button>
-        <button onClick={handleSubmitExam}>Submit Exam</button>
-        <video ref={videoRef} autoPlay width="250"/>
-        <h3>Warnings :{warnings}</h3>
-        <h3>{warningMessage}</h3>
+          <div className="bg-red-900 px-4 py-2 rounded-xl">
+            ⚠ {warnings}/5
+          </div>
+
+        </div>
 
       </div>
-      <FaceDetection videoRef={videoRef} onFaceStatusChange={handleFaceStatus}/>
+
+      <div className="grid lg:grid-cols-5 gap-6">
+
+        {/* Question Section */}
+
+        <div className="lg:col-span-4 bg-gray-900 rounded-2xl p-8">
+
+          <p className="text-gray-400 mb-2">
+            Question {currentQuestion + 1} of {questions.length}
+          </p>
+
+          <h2 className="text-3xl font-semibold mb-10">
+            {questions[currentQuestion].question}
+          </h2>
+
+          <div className="space-y-4">
+
+            {questions[currentQuestion].options.map((option, index) => (
+
+              <label
+                key={index}
+                className="
+                  flex
+                  items-center
+                  gap-4
+                  bg-gray-800
+                  p-5
+                  rounded-xl
+                  cursor-pointer
+                  hover:bg-gray-700
+                  transition
+                "
+              >
+
+                <input
+                  type="radio"
+                  name="answer"
+                  checked={
+                    answers[questions[currentQuestion].id] === option
+                  }
+                  onChange={() => {
+                    handleAnswerSelect(option);
+                  }}
+                />
+
+                <span className="text-lg">
+                  {option}
+                </span>
+
+              </label>
+
+            ))}
+
+          </div>
+
+          <div className="flex mt-10">
+
+            <button
+              onClick={PreviousQue}
+              disabled={currentQuestion === 0}
+              className="
+                bg-gray-700
+                px-5
+                py-3
+                rounded-xl
+                disabled:opacity-50
+              "
+            >
+              Previous
+            </button>
+
+            <button
+              onClick={NextQue}
+              disabled={currentQuestion === questions.length - 1}
+              className="
+                ml-4
+                bg-blue-600
+                hover:bg-blue-700
+                px-5
+                py-3
+                rounded-xl
+              "
+            >
+              Next
+            </button>
+
+            <button
+              onClick={handleSubmitExam}
+              className="
+                ml-auto
+                bg-green-600
+                hover:bg-green-700
+                px-6
+                py-3
+                rounded-xl
+              "
+            >
+              Submit Exam
+            </button>
+
+          </div>
+
+        </div>
+
+        {/* Monitoring Panel */}
+
+        <div className="bg-gray-900 rounded-2xl p-6">
+
+          <h2 className="text-xl font-semibold mb-6">
+            AI Monitoring
+          </h2>
+
+          <div className="space-y-4">
+
+            <div className="bg-gray-800 rounded-xl p-4">
+
+              <p className="text-gray-400 text-sm mb-2">
+                Monitoring Status
+              </p>
+
+              <p className="text-green-400 font-semibold">
+                🟢 Active
+              </p>
+
+            </div>
+
+            <div className="bg-gray-800 rounded-xl p-4">
+
+              <p className="text-gray-400 text-sm mb-2">
+                Face Status
+              </p>
+
+              <p
+                className={
+                  warningMessage
+                    ? "text-yellow-400 font-semibold"
+                    : "text-green-400 font-semibold"
+                }
+              >
+                {warningMessage || "Face Verified"}
+              </p>
+
+            </div>
+
+            <div className="bg-gray-800 rounded-xl p-4">
+
+              <p className="text-gray-400 text-sm mb-2">
+                Proctoring Rules
+              </p>
+
+              <ul className="text-sm space-y-2 text-gray-300">
+                <li>• Face must remain visible</li>
+                <li>• Multiple faces prohibited</li>
+                <li>• 5 warnings = auto submit</li>
+              </ul>
+
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <FaceDetection
+        videoRef={videoRef}
+        onFaceStatusChange={handleFaceStatus}
+      />
+
     </div>
-  )
+
+  </div>
+);
 }
 
 export default Exam;
