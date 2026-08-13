@@ -333,6 +333,14 @@ function Exam(){
 
       </div>
 
+      <video
+        ref={videoRef}
+        autoPlay
+        playsInline
+        muted
+        className="hidden"
+      />
+
       <FaceDetection
         videoRef={videoRef}
         onFaceStatusChange={handleFaceStatus}
