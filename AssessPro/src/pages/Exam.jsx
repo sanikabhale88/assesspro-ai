@@ -20,6 +20,7 @@ function Exam(){
       const stream = await navigator.mediaDevices.getUserMedia({video :true})
 
       videoRef.current.srcObject = stream
+      await videoRef.current.play();
     }
     startCamera();
   },[]);
